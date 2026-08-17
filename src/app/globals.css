@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-stark-black: #000000;
+  --color-vibrant-orange: #FF6B00;
+  --color-surface-white: #FFFFFF;
+  --color-surface: #fff8f6;
+  --color-surface-light-gray: #F5F5F5;
+  --color-surface-container-low: #fff1eb;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-surface: #261812;
+  --color-on-surface-variant: #5a4136;
+  --color-secondary: #5e5e5e;
+  --color-outline: #8e7164;
+  --color-outline-variant: #e2bfb0;
+  --color-primary: #a04100;
+  --color-primary-container: #ff6b00;
+
+  --font-anybody: var(--font-anybody), sans-serif;
+  --font-hanken: var(--font-hanken), sans-serif;
+  --font-jetbrains: var(--font-jetbrains), monospace;
+
+  --spacing-margin-mobile: 24px;
+  --spacing-margin-desktop: 64px;
+  --spacing-gutter: 24px;
+  --spacing-section-gap: 120px;
+  --spacing-unit: 8px;
+  --spacing-container-max: 1440px;
+}
+
+/* Material Symbols configuration */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* Minimalist Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #e2e2e2;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B00;
+}
+
+/* Brutalist details */
+.grid-bg-lines {
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+}
+
+.brutalist-shadow {
+  box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+}
+
+/* Journal / Paper texture background noise */
+.paper-texture {
+  background-color: #FAF8F5;
+  background-image: radial-gradient(#000000 0.4px, transparent 0.4px);
+  background-size: 12px 12px;
+  background-position: 0 0;
+}
+
+.paper-card {
+  background-color: #FAF8F5;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.08) 0.5px, transparent 0.5px);
+  background-size: 8px 8px;
+}
+
+.hover-hard-shadow {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.hover-hard-shadow:hover {
+  box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  transform: translate(-2px, -2px);
+}
+
+/* Fade up animation styles */
+.fade-up {
+  opacity: 0;
+  transform: translateY(2.5rem);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom transitions and hover states */
+.gallery-item .overlay {
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+.gallery-item:hover .overlay {
+  opacity: 1;
+}
+.gallery-item img {
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
