@@ -212,15 +212,7 @@ const isSupabaseConfigured = () => {
 };
 
 export async function getProfile(): Promise<Profile> {
-  if (!isSupabaseConfigured()) return STATIC_PROFILE;
-  try {
-    const supabase = createClient();
-    const { data, error } = await supabase.from("profile").select("*").maybeSingle();
-    if (error || !data) return STATIC_PROFILE;
-    return { ...STATIC_PROFILE, ...data };
-  } catch {
-    return STATIC_PROFILE;
-  }
+  return STATIC_PROFILE;
 }
 
 export async function getCVEntries(): Promise<CVEntry[]> {
