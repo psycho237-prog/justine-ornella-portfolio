@@ -6,9 +6,9 @@ export default async function Home() {
   const galleryItems = await getGalleryItems();
   const services = await getServices();
 
-  // Filter gallery items for preview — 3 model shots for homepage (most impactful visuals)
+  // Filter gallery items for preview — 3 design shots & 2 unique model shots (excluding hero image)
   const designItems = galleryItems.filter(item => item.category === "design").slice(0, 3);
-  const modelItems = galleryItems.filter(item => item.category === "modele").slice(0, 2);
+  const modelItems = galleryItems.filter(item => item.category === "modele" && item.image_url !== profile.hero_image_url).slice(0, 2);
 
   return (
     <div>

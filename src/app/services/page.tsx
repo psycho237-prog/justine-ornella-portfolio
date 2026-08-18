@@ -17,16 +17,16 @@ export default async function ServicesPage() {
               Une approche multidisciplinaire au service de vos projets créatifs, communicationnels et entrepreneuriaux. Du design graphique à l&apos;accompagnement de projets, en passant par la communication digitale et l&apos;événementiel.
             </p>
           </div>
-          {/* Lucky Graphic Design shoot — costume bordeaux, image professionnelle forte */}
+          {/* Photo de presentation — Blazer caramel / studio pro */}
           <div className="lg:col-span-5 fade-up delay-200 mt-8 lg:mt-0">
             <div className="relative border-2 border-stark-black overflow-hidden group brutalist-shadow">
               <img
-                src="/images/photo_2026-08-17_22-06-44.jpg"
+                src="/images/photo_2026-08-17_22-06-28.jpg"
                 alt="Justine Ornella — prestation professionnelle"
-                className="w-full aspect-[4/3] lg:aspect-[3/4] object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-700"
+                className="w-full aspect-[4/3] lg:aspect-[3/4] object-cover object-top transition-all duration-700"
               />
               <div className="absolute top-0 left-0 bg-vibrant-orange text-stark-black font-jetbrains text-label-mono px-4 py-2 uppercase font-bold border-b-2 border-r-2 border-stark-black">
-                Lucky Graphic Design
+                Services & Expertise
               </div>
             </div>
           </div>
