@@ -146,68 +146,96 @@ const STATIC_SERVICES: Service[] = [
 ];
 
 const STATIC_GALLERY: GalleryItem[] = [
+  // DESIGN & GRAPHISME REALISATIONS
   {
-    // Lucky Graphic Design shoot — costume bordeaux, pose professionnelle
+    category: "design",
+    title: "Mockup & Identité Visuelle",
+    subtitle: "Branding / Design Graphique",
+    image_url: "/images/photo_2026-08-18_12-24-42.jpg",
+    caption: "Conception graphique et mockup de présentation de marque — Yaoundé.",
+    order_index: 0,
+  },
+  {
+    category: "design",
+    title: "Affiche Événementielle",
+    subtitle: "Communication Visuelle",
+    image_url: "/images/photo_2026-08-18_12-25-07.jpg",
+    caption: "Création d'affiche pour événement culturel et promotionnel.",
+    order_index: 1,
+  },
+  {
+    category: "design",
+    title: "Support Promotionnel & Packaging",
+    subtitle: "Design / Branding",
+    image_url: "/images/photo_2026-08-18_12-25-53.jpg",
+    caption: "Identité de marque et supports imprimés grand format.",
+    order_index: 2,
+  },
+  {
+    category: "design",
+    title: "Flyer & Visual Content",
+    subtitle: "Réseaux Sociaux / Digital",
+    image_url: "/images/photo_2026-08-18_12-26-22.jpg",
+    caption: "Visuels optimisés pour les réseaux sociaux et campagnes de communication.",
+    order_index: 3,
+  },
+  {
+    category: "design",
+    title: "Branding & Packaging Pro",
+    subtitle: "Design Produit",
+    image_url: "/images/photo_2026-08-18_12-27-31.jpg",
+    caption: "Conception graphique sur mesure pour ligne de produits.",
+    order_index: 4,
+  },
+  {
+    category: "design",
+    title: "Campagne de Communication",
+    subtitle: "Direction Artistique",
+    image_url: "/images/photo_2026-08-18_12-28-06.jpg",
+    caption: "Direction artistique et supports visuels de campagne.",
+    order_index: 5,
+  },
+
+  // SHOOTINGS & MODÈLE PHOTO REALISATIONS
+  {
     category: "modele",
     title: "Lucky Graphic Design",
     subtitle: "Shoot Professionnel / Mode",
     image_url: "/images/photo_2026-08-17_22-06-44.jpg",
     caption: "Shoot de mode et communication pour Lucky Graphic Design, Yaoundé.",
-    order_index: 0,
+    order_index: 6,
   },
   {
-    // Portrait close-up bordeaux — beauté, éditorial
     category: "modele",
     title: "Portrait Éditorial Bordeaux",
     subtitle: "Beauté / Éditorial",
     image_url: "/images/photo_2026-08-17_22-06-56.jpg",
     caption: "Portrait éditorial beauté, tresses cornrows, regard intense — Yaoundé.",
-    order_index: 1,
+    order_index: 7,
   },
   {
-    // Portrait artistique brun caramel, mains au visage — très mode
-    category: "modele",
-    title: "Session Artistique",
-    subtitle: "Éditorial / Pose Mode",
-    image_url: "/images/photo_2026-08-17_22-06-02.jpg",
-    caption: "Session mode artistique, accessoires et pose curated — studio Yaoundé.",
-    order_index: 2,
-  },
-  {
-    // Portrait face caméra confiant — même session artistique
-    category: "modele",
-    title: "Regard Caméra",
-    subtitle: "Éditorial / Portrait",
-    image_url: "/images/photo_2026-08-17_22-06-18.jpg",
-    caption: "Portrait éditorial face caméra, éclairage studio chaud.",
-    order_index: 3,
-  },
-  {
-    // Scène événementielle Miss Scoops, sur scène avec micro
     category: "modele",
     title: "Miss Scoops CEC-A 2026",
     subtitle: "Finaliste / Concours · Éditorial",
     image_url: "/images/photo_2026-08-17_22-07-03.jpg",
     caption: "Finale Miss Scoops CEC-A 2ème édition 2026 — Justine Ornella sur scène.",
-    order_index: 4,
+    order_index: 8,
   },
   {
-    // N&B full-body costume noir brutaliste, fond épuré
     category: "modele",
-    title: "Black & White Editorial",
-    subtitle: "Mode / Brutaliste",
-    image_url: "/images/photo_2026-08-17_22-06-23.jpg",
-    caption: "Shooting noir et blanc, costume boutons dorés — esthétique brutaliste.",
-    order_index: 5,
+    title: "Shooting Beauté & Beauté Naturelle",
+    subtitle: "Portraits / Mode",
+    image_url: "/images/photo_2026-08-18_12-32-01.jpg",
+    caption: "Session photo beauté et expression portrait.",
+    order_index: 9,
   },
   {
-    // Campagne produit cosmétique OrgAnnick, décor bleu
     category: "modele",
     title: "Campagne OrgAnnick",
     subtitle: "Campagne Produit / Beauté",
     image_url: "/images/photo_2026-08-17_22-07-08.jpg",
     caption: "Campagne photo pour la crème Unifying Complexion OrgAnnick — Yaoundé.",
-    order_index: 6,
+    order_index: 10,
   },
 ];
 

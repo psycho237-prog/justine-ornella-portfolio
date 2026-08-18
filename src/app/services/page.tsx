@@ -7,11 +7,36 @@ export default async function ServicesPage() {
   return (
     <div>
       {/* Hero */}
-      <section className="px-margin-mobile lg:px-margin-desktop py-24 lg:py-32 max-w-container-max mx-auto border-b-2 border-stark-black fade-up">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-center">
+      <section className="px-margin-mobile lg:px-margin-desktop py-12 lg:py-32 max-w-container-max mx-auto border-b-2 border-stark-black fade-up">
+        {/* MOBILE HERO (Visible on mobile only: Full background photo with TRANSPARENT text overlay) */}
+        <div className="lg:hidden relative min-h-[75vh] flex flex-col justify-end border-2 border-stark-black brutalist-shadow overflow-hidden p-6 mb-8">
+          <div className="absolute inset-0 w-full h-full z-0">
+            <img
+              alt="Services — Justine Ornella"
+              className="w-full h-full object-cover object-top filter brightness-[0.65]"
+              src="/images/photo_2026-08-17_22-06-28.jpg"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-stark-black/85 via-stark-black/30 to-transparent z-10" />
+          </div>
+
+          <div className="relative z-20 bg-transparent p-0">
+            <p className="font-jetbrains text-label-mono text-vibrant-orange uppercase mb-2 text-xs font-bold tracking-wider">
+              Services & Expertise · 2026
+            </p>
+            <h1 className="font-anybody text-[42px] leading-[44px] text-white uppercase tracking-tight mb-4">
+              SERVICES
+            </h1>
+            <p className="font-hanken text-body-md text-white/90 border-l-4 border-vibrant-orange pl-4 mb-4">
+              Une approche multidisciplinaire au service de vos projets créatifs, communicationnels et entrepreneuriaux.
+            </p>
+          </div>
+        </div>
+
+        {/* DESKTOP HERO */}
+        <div className="hidden lg:grid lg:grid-cols-12 gap-gutter items-center">
           <div className="lg:col-span-7">
-            <h1 className="font-anybody text-[80px] leading-[80px] lg:text-display-2xl text-stark-black uppercase break-words mb-10">
-              Services
+            <h1 className="font-anybody text-[70px] leading-[70px] xl:text-display-2xl text-stark-black uppercase mb-10 tracking-tight">
+              SERVICES
             </h1>
             <p className="font-hanken text-body-lg text-on-surface border-l-4 border-vibrant-orange pl-6 fade-up delay-100">
               Une approche multidisciplinaire au service de vos projets créatifs, communicationnels et entrepreneuriaux. Du design graphique à l&apos;accompagnement de projets, en passant par la communication digitale et l&apos;événementiel.
@@ -150,7 +175,7 @@ export default async function ServicesPage() {
       <section className="py-section-gap border-t-2 border-stark-black bg-surface relative overflow-hidden fade-up">
         <div className="absolute top-0 right-0 w-full h-full opacity-5 pointer-events-none" style={{ backgroundImage: "repeating-linear-gradient(45deg,#000 0,#000 2px,transparent 2px,transparent 10px)" }}></div>
         <div className="max-w-container-max mx-auto px-margin-mobile lg:px-margin-desktop text-center relative z-10">
-          <h2 className="font-anybody text-[64px] leading-[64px] lg:text-[120px] lg:leading-[110px] text-stark-black uppercase mb-12 break-words">
+          <h2 className="font-anybody text-[36px] leading-[40px] md:text-[64px] md:leading-[64px] lg:text-[120px] lg:leading-[110px] text-stark-black uppercase mb-12 tracking-tight">
             Prêt à<br /><span className="text-vibrant-orange">Commencer ?</span>
           </h2>
           <Link href="/contact" className="inline-block bg-vibrant-orange text-stark-black font-jetbrains text-label-mono px-12 py-6 uppercase border-2 border-stark-black hover:bg-stark-black hover:text-white transition-all hover:-translate-y-2 hover:-translate-x-2 brutalist-shadow hover:brutalist-shadow-lg text-lg">
