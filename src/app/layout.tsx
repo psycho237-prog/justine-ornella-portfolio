@@ -90,6 +90,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://justine-ornella.vercel.app",
   },
+  verification: {
+    google: "GFWqfJ9O7g0QhfuIJBHEHCQP9SS9r1B5sYo1wDVVsF8",
+  },
 };
 
 import { LanguageProvider } from "@/context/LanguageContext";
