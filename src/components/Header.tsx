@@ -24,6 +24,15 @@ export default function Header() {
     return pathname.startsWith(path);
   };
 
+  const [lang, setLang] = useState<"FR" | "EN">("FR");
+
+  const toggleLanguage = (selectedLang: "FR" | "EN") => {
+    setLang(selectedLang);
+    if (selectedLang === "EN") {
+      alert("English version coming soon / Version anglaise disponible très prochainement !");
+    }
+  };
+
   return (
     <>
       <header className="fixed top-0 left-0 w-full z-40 flex justify-between items-center px-margin-mobile md:px-margin-desktop py-3 md:py-gutter bg-surface-white/90 backdrop-blur-md border-b-2 border-stark-black">
@@ -51,9 +60,19 @@ export default function Header() {
             </Link>
           ))}
           <div className="flex gap-2 font-jetbrains text-label-mono text-stark-black ml-4 border-l border-stark-black/20 pl-4">
-            <span className="font-bold border-b border-stark-black">FR</span>
+            <button
+              onClick={() => toggleLanguage("FR")}
+              className={`transition-colors ${lang === "FR" ? "font-bold border-b-2 border-stark-black text-stark-black" : "text-on-surface-variant hover:text-vibrant-orange"}`}
+            >
+              FR
+            </button>
             <span className="text-on-surface-variant">/</span>
-            <button className="text-on-surface-variant hover:text-vibrant-orange transition-colors">EN</button>
+            <button
+              onClick={() => toggleLanguage("EN")}
+              className={`transition-colors ${lang === "EN" ? "font-bold border-b-2 border-stark-black text-stark-black" : "text-on-surface-variant hover:text-vibrant-orange"}`}
+            >
+              EN
+            </button>
           </div>
         </nav>
 

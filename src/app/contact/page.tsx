@@ -64,9 +64,9 @@ export default function ContactPage() {
               <li className="flex items-center gap-4">
                 <span className="material-symbols-outlined text-vibrant-orange text-3xl">chat</span>
                 <div>
-                  <p className="font-jetbrains text-label-mono text-xs uppercase text-secondary">WhatsApp</p>
-                  <a href="https://wa.me/237690000000" target="_blank" rel="noopener noreferrer" className="hover:text-vibrant-orange transition-colors font-bold">
-                    +237 690 00 00 00
+                  <p className="font-jetbrains text-label-mono text-xs uppercase text-secondary">WhatsApp Direct</p>
+                  <a href="https://wa.me/237651086308" target="_blank" rel="noopener noreferrer" className="hover:text-vibrant-orange transition-colors font-bold text-lg">
+                    +237 651 08 63 08
                   </a>
                 </div>
               </li>

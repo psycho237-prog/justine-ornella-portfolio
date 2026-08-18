@@ -62,7 +62,7 @@ const STATIC_PROFILE: Profile = {
   hero_image_url: "/images/photo_2026-08-17_22-06-44.jpg",
   instagram_url: "https://www.instagram.com/",
   linkedin_url: "https://www.linkedin.com/",
-  whatsapp_url: "https://wa.me/",
+  whatsapp_url: "https://wa.me/237651086308",
   email: "hello@justineornella.com",
   cv_pdf_url: "/cv_justine_ornella.pdf",
 };
