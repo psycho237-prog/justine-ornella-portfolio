@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   description: "Portfolio de Bella Messina Justine Ornella — Entrepreneuriat, Communication Digitale, Design Graphique, Modèle Photo. Yaoundé, Cameroun.",
 };
 
+import { LanguageProvider } from "@/context/LanguageContext";
+
 export default function RootLayout({
   children,
 }: {
@@ -39,18 +41,20 @@ export default function RootLayout({
       className={`${anybody.variable} ${hanken.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-hanken paper-texture text-stark-black relative">
-        {/* Grid Background Overlay */}
-        <div className="fixed inset-0 grid-bg-lines pointer-events-none z-0 hidden md:block"></div>
-        
-        <Header />
-        
-        <main className="flex-1 w-full relative z-10 pt-[72px] md:pt-[100px]">
-          {children}
-        </main>
-        
-        <Footer />
-        
-        <FadeUpObserver />
+        <LanguageProvider>
+          {/* Grid Background Overlay */}
+          <div className="fixed inset-0 grid-bg-lines pointer-events-none z-0 hidden md:block"></div>
+          
+          <Header />
+          
+          <main className="flex-1 w-full relative z-10 pt-[72px] md:pt-[100px]">
+            {children}
+          </main>
+          
+          <Footer />
+          
+          <FadeUpObserver />
+        </LanguageProvider>
       </body>
     </html>
   );

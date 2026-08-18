@@ -3,18 +3,20 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
+  const { lang, setLang, t } = useLanguage();
 
   const navLinks = [
-    { name: "Portfolio", path: "/" },
-    { name: "Bio", path: "/bio" },
-    { name: "CV", path: "/cv" },
-    { name: "Services", path: "/services" },
-    { name: "Galerie", path: "/galerie" },
-    { name: "Contact", path: "/contact" },
+    { name: t("Portfolio", "Portfolio"), path: "/" },
+    { name: t("Bio", "About"), path: "/bio" },
+    { name: t("CV", "Resume"), path: "/cv" },
+    { name: t("Services", "Services"), path: "/services" },
+    { name: t("Galerie", "Gallery"), path: "/galerie" },
+    { name: t("Contact", "Contact"), path: "/contact" },
   ];
 
   const isActive = (path: string) => {
@@ -22,12 +24,6 @@ export default function Header() {
       return pathname === "/";
     }
     return pathname.startsWith(path);
-  };
-
-  const [lang, setLang] = useState<"FR" | "EN">("FR");
-
-  const toggleLanguage = (selectedLang: "FR" | "EN") => {
-    setLang(selectedLang);
   };
 
   return (
@@ -58,14 +54,14 @@ export default function Header() {
           ))}
           <div className="flex gap-2 font-jetbrains text-label-mono text-stark-black ml-4 border-l border-stark-black/20 pl-4">
             <button
-              onClick={() => toggleLanguage("FR")}
+              onClick={() => setLang("FR")}
               className={`transition-colors ${lang === "FR" ? "font-bold border-b-2 border-stark-black text-stark-black" : "text-on-surface-variant hover:text-vibrant-orange"}`}
             >
               FR
             </button>
             <span className="text-on-surface-variant">/</span>
             <button
-              onClick={() => toggleLanguage("EN")}
+              onClick={() => setLang("EN")}
               className={`transition-colors ${lang === "EN" ? "font-bold border-b-2 border-stark-black text-stark-black" : "text-on-surface-variant hover:text-vibrant-orange"}`}
             >
               EN
@@ -77,7 +73,7 @@ export default function Header() {
           href="/contact"
           className="hidden md:block bg-vibrant-orange text-white px-6 py-2 uppercase font-jetbrains text-label-mono hover:bg-stark-black hover:translate-x-1 transition-all duration-300 border-2 border-stark-black"
         >
-          Me contacter
+          {t("Me contacter", "Contact Me")}
         </Link>
 
         <button
@@ -117,9 +113,19 @@ export default function Header() {
           </Link>
         ))}
         <div className="flex gap-4 font-jetbrains text-label-mono text-white mt-4">
-          <span className="font-bold border-b border-white">FR</span>
+          <button
+            onClick={() => setLang("FR")}
+            className={`transition-colors ${lang === "FR" ? "font-bold border-b border-white text-white" : "text-white/70 hover:text-vibrant-orange"}`}
+          >
+            FR
+          </button>
           <span className="text-white/50">/</span>
-          <button className="text-white/70 hover:text-vibrant-orange transition-colors">EN</button>
+          <button
+            onClick={() => setLang("EN")}
+            className={`transition-colors ${lang === "EN" ? "font-bold border-b border-white text-white" : "text-white/70 hover:text-vibrant-orange"}`}
+          >
+            EN
+          </button>
         </div>
       </div>
     </>
