@@ -6,8 +6,11 @@ export async function updateSession(request: NextRequest) {
     request,
   });
 
-  // If Supabase is not configured, bypass the middleware checks to allow local fallback mode
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const isConfigured = supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co") && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  // If Supabase is not configured with real credentials, allow local demo mode
+  if (!isConfigured) {
     return supabaseResponse;
   }
 

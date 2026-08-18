@@ -18,13 +18,17 @@ export default function AdminLoginPage() {
     setErrorMsg("");
 
     try {
-      // Local fallback mode when Supabase is not yet configured with API keys
-      if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+      const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const isConfigured = supabaseUrl && !supabaseUrl.includes("placeholder.supabase.co");
+
+      // Local fallback mode when Supabase is not yet configured with real API keys
+      if (!isConfigured) {
         if (email === "admin@justineornella.com" && password === "admin123") {
+          document.cookie = "local_admin_session=true; path=/";
           router.push("/admin");
           router.refresh();
         } else {
-          setErrorMsg("Mode démo local : Utilisez admin@justineornella.com / admin123");
+          setErrorMsg("Identifiants incorrects. En démo local, utilisez : admin@justineornella.com / admin123");
         }
         return;
       }
@@ -40,8 +44,8 @@ export default function AdminLoginPage() {
         router.push("/admin");
         router.refresh();
       }
-    } catch {
-      setErrorMsg("Une erreur inattendue est survenue.");
+    } catch (err: any) {
+      setErrorMsg(err?.message || "Une erreur inattendue est survenue.");
     } finally {
       setLoading(false);
     }
