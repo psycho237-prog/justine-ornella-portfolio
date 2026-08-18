@@ -21,8 +21,20 @@ export default function Footer() {
           Contact
         </Link>
       </div>
-      <div className="font-jetbrains text-label-mono text-on-surface-variant">
-        © 2026 Bella Messina Justine Ornella. Tous droits réservés.
+      <div className="font-jetbrains text-label-mono text-on-surface-variant flex flex-col md:flex-row items-center gap-2">
+        <span>© 2026 Bella Messina Justine Ornella. Tous droits réservés.</span>
+        <span className="hidden md:inline">•</span>
+        <span>
+          Developed by{" "}
+          <a
+            href="https://xyberclan.dev"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-vibrant-orange hover:underline font-bold"
+          >
+            XYBERCLAN
+          </a>
+        </span>
       </div>
     </footer>
   );

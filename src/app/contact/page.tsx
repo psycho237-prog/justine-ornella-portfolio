@@ -56,8 +56,8 @@ export default function ContactPage() {
                 <span className="material-symbols-outlined text-vibrant-orange text-3xl">mail</span>
                 <div>
                   <p className="font-jetbrains text-label-mono text-xs uppercase text-secondary">Email</p>
-                  <a href="mailto:hello@justineornella.com" className="hover:text-vibrant-orange transition-colors font-bold">
-                    hello@justineornella.com
+                  <a href="mailto:itsbellaswork@gmail.com" className="hover:text-vibrant-orange transition-colors font-bold">
+                    itsbellaswork@gmail.com
                   </a>
                 </div>
               </li>
@@ -156,7 +156,7 @@ export default function ContactPage() {
                     value={formState.name}
                     onChange={handleChange}
                     className="brutalist-border p-4 bg-surface text-stark-black font-hanken outline-none focus:border-vibrant-orange focus:ring-1 focus:ring-vibrant-orange transition-all"
-                    placeholder="Ex: Jean Dupont"
+                    placeholder="Ex: Gregoire Legrand"
                   />
                 </div>
 
