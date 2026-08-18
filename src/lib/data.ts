@@ -253,7 +253,7 @@ export async function getProfile(): Promise<Profile> {
     const supabase = createClient();
     const { data, error } = await supabase.from("profile").select("*").maybeSingle();
     if (error || !data) return STATIC_PROFILE;
-    return data;
+    return { ...STATIC_PROFILE, ...data };
   } catch {
     return STATIC_PROFILE;
   }
@@ -305,16 +305,5 @@ export async function getServices(): Promise<Service[]> {
 }
 
 export async function getGalleryItems(): Promise<GalleryItem[]> {
-  if (!isSupabaseConfigured()) return STATIC_GALLERY;
-  try {
-    const supabase = createClient();
-    const { data, error } = await supabase
-      .from("gallery_items")
-      .select("*")
-      .order("order_index", { ascending: true });
-    if (error || !data || data.length === 0) return STATIC_GALLERY;
-    return data;
-  } catch {
-    return STATIC_GALLERY;
-  }
+  return STATIC_GALLERY;
 }
