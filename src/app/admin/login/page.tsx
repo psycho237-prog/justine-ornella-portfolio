@@ -18,6 +18,17 @@ export default function AdminLoginPage() {
     setErrorMsg("");
 
     try {
+      // Local fallback mode when Supabase is not yet configured with API keys
+      if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+        if (email === "admin@justineornella.com" && password === "admin123") {
+          router.push("/admin");
+          router.refresh();
+        } else {
+          setErrorMsg("Mode démo local : Utilisez admin@justineornella.com / admin123");
+        }
+        return;
+      }
+
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
