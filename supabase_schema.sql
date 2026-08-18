@@ -8,10 +8,10 @@ CREATE TABLE IF NOT EXISTS public.profile (
     bio TEXT NOT NULL DEFAULT 'Entrepreneure créative basée à Yaoundé, Cameroun. Communication · Design · Gestion de projets.',
     philosophie TEXT NOT NULL DEFAULT 'Créativité, polyvalence et recherche de solutions concrètes.',
     philosophie_subtitle TEXT NOT NULL DEFAULT 'À la croisée de l''entrepreneuriat, de la communication, du digital, de la culture et de la création de projets — avec une approche ancrée dans les réalités locales camerounaises et une vision internationale.',
-    hero_image_url TEXT NOT NULL DEFAULT 'https://lh3.googleusercontent.com/aida/AP1WRLsWVY7aSbH23hOv19cO7UOs86vwaAGjM3TENIoR5IJPEknUZwUlj691wUsc6xji-GCnSX1nc9Vhli_lMGDD3_TlIr0u3xGbOSZHB1WI0a3pLumGnKhkbJ4K9E77aFB5hqWGnFlDWgrwTFMYU5u1N7L0wrU32KNuE_YavNDy0BIJ0Xzoa88nE0vnTlaFJlWGG1AFLghwOzIYJmp4WdDSCfpL5ae96_w5tWoAEZuXSFL11nF5Um95BZrJZfZJ',
+    hero_image_url TEXT NOT NULL DEFAULT '/images/photo_2026-08-17_22-06-44.jpg',
     instagram_url TEXT DEFAULT '#',
     linkedin_url TEXT DEFAULT '#',
-    whatsapp_url TEXT DEFAULT '#',
+    whatsapp_url TEXT DEFAULT 'https://wa.me/237651086308',
     email TEXT DEFAULT 'hello@justineornella.com',
     cv_pdf_url TEXT DEFAULT '/cv_justine_ornella.pdf',
     created_at TIMESTAMPTZ DEFAULT now()
@@ -29,15 +29,17 @@ CREATE POLICY "Admin Write Access to profile"
     USING (auth.role() = 'authenticated');
 
 -- Seed Profile
-INSERT INTO public.profile (name, title, bio, philosophie, philosophie_subtitle, instagram_url, linkedin_url, email)
+INSERT INTO public.profile (name, title, bio, philosophie, philosophie_subtitle, hero_image_url, instagram_url, linkedin_url, whatsapp_url, email)
 VALUES (
     'Bella Messina Justine Ornella',
     'Entrepreneuriat · Communication Digitale · Design Graphique · Modèle Photo',
     'Entrepreneure créative basée à Yaoundé, Cameroun. Communication · Design · Gestion de projets.',
     'Créativité, polyvalence et recherche de solutions concrètes.',
     'À la croisée de l''entrepreneuriat, de la communication, du digital, de la culture et de la création de projets — avec une approche ancrée dans les réalités locales camerounaises et une vision internationale.',
+    '/images/photo_2026-08-17_22-06-44.jpg',
     'https://www.instagram.com/',
     'https://www.linkedin.com/',
+    'https://wa.me/237651086308',
     'hello@justineornella.com'
 ) ON CONFLICT DO NOTHING;
 
@@ -166,13 +168,18 @@ CREATE POLICY "Admin Write Access to gallery_items"
     ON public.gallery_items FOR ALL
     USING (auth.role() = 'authenticated');
 
--- Seed Gallery Items (using premium verified links)
+-- Seed Gallery Items (using Justine Ornella real project realization images)
 INSERT INTO public.gallery_items (category, title, subtitle, image_url, caption, order_index)
 VALUES 
-('design', 'Identité Visuelle Aura', 'Système de Marque / UI', 'https://lh3.googleusercontent.com/aida/AP1WRLskCMkyD_nt8D4ct_-GQBmKCQOHJ-Bslpk72aNKwInHpn6XKjIAZ5uwFH3jlnWlMQZr1jei5NSf6QOqW7B9DDI9hk3nlVLvU6YdQ37oTAUbdud0htFYBJLhaj4DoBbXIc5QuPZ5jMNOpiT7NLJIDTkbiCwxXocnHZstRyZz8V5wrQTRQ7YPyF0-Vwgez_5QxFSKgOZgv74n4Yid_gqyWYR52i6y_cN7AgLMxSN9U8HvciIHDo1rT23eEj30', 'Une collection de pièces de portfolio de design graphique.', 0),
-('design', 'Systèmes de Grille', 'Affiches brutalistes', 'https://lh3.googleusercontent.com/aida-public/AB6AXuAWOxg1DdfaWJjnQwOF95Ngc484NKgs0YFUmqpZDIkNYiuXKj2q9i1xJQ_OurlpMBErS6qzIj2BJRjyLt3mTdlcqPqruIwFgQuiSnJwZPt5mJDtyIrvDvFT6TLykvbWSXO03GqR8cldX7C2zRsDUFnqW4FGB6Q5XVOhwUlf4TFlxJh86AFIPhnaO4wN-tM994riaREAj_sBHWT92gcUbRPr7RHv8eETvb95BaLUIOP0iGEG9Ydcdr0ypA', 'Un design d''affiche minimaliste avec une typographie brutaliste audacieuse en blanc pur sur un fond anthracite.', 1),
-('design', 'Emballage Noir', 'Produit de Luxe', 'https://lh3.googleusercontent.com/aida-public/AB6AXuDThqnB-DEkqLMl3S4JnVHcCRde7tNb8Tr83Ms7Qus_CrIn3RwSkoFNcfGkGQpCRlGqhwE7vV3qGhH_aYHsOBOEAHJUBdGODIJDRrzlQbKp-jcvvFsmzarObqlh2E7Bv1Ain6QR-bR_am-FUibwBg2v5CwJkTj0VcrjU5rS_BkTdt8bgSeXQ6Llkw0Y2-yamF-g1shZ16sTK7FQYB4hDIXm9TzDK0RR0Mazsu2J_NTNW9sO7N1uvsy3Yg', 'Un design d''emballage élégant pour un produit cosmétique de luxe.', 2),
-('modele', 'Vance AW24', 'Éditorial / Mode', 'https://lh3.googleusercontent.com/aida/AP1WRLu7ZCa6vC5LJY4KByKT96qCCQi_2nWlIcix9E3EZ1VQFUoNKPo1TfLBEtl0MLlJY6lvmlu-4NlIGLBqcjuYXMfoimjeXwYLz0NnZUlPYrWxUYSZkkxjcjxOrZ2d_7p95JwxU9zi1zMI7T2RSFpdwd17XOGHMOu21Ii2g7ZuOd5kMycNFtat-FhhxDyIETmlomE1Qqn28csz3Zpm.jpg', 'Portfolio de photos de modélisation de mode éditoriale.', 0),
-('modele', 'Obscura', 'Beauté / Campagne', 'https://lh3.googleusercontent.com/aida-public/AB6AXuBQXzQunuBds8v7yR1imvBG_yKgNe41vhEHTC5X2QSOp7AZtKQGvmWsaaIdkxIYFJHX0UREaHELQWPf2F_xWCRI1EpAtiAJhyjJWULvj2YtipjBmlT5YsS83KVpd8ifBZMyeHij5GN-HG8fRSc6IzJisHngkZ53hIEDRiJQqJ5RB-AnRhn7qyWUgXRsz2BiqMtkVCtw8GDso96vHNMq9ctXEBy3gXXN6ZqrzSKvjoVDfvS0FOLScjAH7g', 'Photo de beauté en gros plan d''un mannequin avec des pommettes saillantes et des cheveux foncés lissés en arrière.', 1),
-('modele', 'Miss Scoops CEC-A', 'Éditorial / Finale 2026', 'https://lh3.googleusercontent.com/aida-public/AB6AXuDswu016UqWSvMGpkIz7k33wdcgMcp2g40W23fJgE8p2YIzbXTHp2yLMtzwIiQiKDUn2IxtKNbcv2JmwA495dL-JtnpmCFLMIUcuFJC80gwhtlsOEdrYNg9YirK3vCdkxLfh188IM4Eqfbg4GPJZDABxfl6a1gsPDbAtA2H2Oy6fGTNhJTlHt2H0f0tZ0tFO3FQ5Xth5yXGJEzjY8uPpKf_tSkXDJrwyGTNZSHE5SBXpymiurGs1Lq4kA', 'Une photo de mode éditoriale à haut contraste, avec le modèle habillé en noir et orange brutaliste.', 2)
+('design', 'Mockup & Identité Visuelle', 'Branding / Design Graphique', '/images/photo_2026-08-18_12-24-42.jpg', 'Conception graphique et mockup de présentation de marque — Yaoundé.', 0),
+('design', 'Affiche Événementielle', 'Communication Visuelle', '/images/photo_2026-08-18_12-25-07.jpg', 'Création d''affiche pour événement culturel et promotionnel.', 1),
+('design', 'Support Promotionnel & Packaging', 'Design / Branding', '/images/photo_2026-08-18_12-25-53.jpg', 'Identité de marque et supports imprimés grand format.', 2),
+('design', 'Flyer & Visual Content', 'Réseaux Sociaux / Digital', '/images/photo_2026-08-18_12-26-22.jpg', 'Visuels optimisés pour les réseaux sociaux et campagnes de communication.', 3),
+('design', 'Branding & Packaging Pro', 'Design Produit', '/images/photo_2026-08-18_12-27-31.jpg', 'Conception graphique sur mesure pour ligne de produits.', 4),
+('design', 'Campagne de Communication', 'Direction Artistique', '/images/photo_2026-08-18_12-28-06.jpg', 'Direction artistique et supports visuels de campagne.', 5),
+('modele', 'Lucky Graphic Design', 'Shoot Professionnel / Mode', '/images/photo_2026-08-17_22-06-44.jpg', 'Shoot de mode et communication pour Lucky Graphic Design, Yaoundé.', 6),
+('modele', 'Portrait Éditorial Bordeaux', 'Beauté / Éditorial', '/images/photo_2026-08-17_22-06-56.jpg', 'Portrait éditorial beauté, tresses cornrows, regard intense — Yaoundé.', 7),
+('modele', 'Miss Scoops CEC-A 2026', 'Finaliste / Concours · Éditorial', '/images/photo_2026-08-17_22-07-03.jpg', 'Finale Miss Scoops CEC-A 2ème édition 2026 — Justine Ornella sur scène.', 8),
+('modele', 'Shooting Beauté & Beauté Naturelle', 'Portraits / Mode', '/images/photo_2026-08-18_12-32-01.jpg', 'Session photo beauté et expression portrait.', 9),
+('modele', 'Campagne OrgAnnick', 'Campagne Produit / Beauté', '/images/photo_2026-08-17_22-07-08.jpg', 'Campagne photo pour la crème Unifying Complexion OrgAnnick — Yaoundé.', 10)
 ON CONFLICT DO NOTHING;
