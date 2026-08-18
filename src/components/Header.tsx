@@ -28,9 +28,6 @@ export default function Header() {
 
   const toggleLanguage = (selectedLang: "FR" | "EN") => {
     setLang(selectedLang);
-    if (selectedLang === "EN") {
-      alert("English version coming soon / Version anglaise disponible très prochainement !");
-    }
   };
 
   return (
