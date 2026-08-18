@@ -21,21 +21,7 @@ export default async function GaleriePage() {
 
       {/* Grid containing client-side filtering and lightbox */}
       <GalleryGrid initialItems={galleryItems} />
-
-      {/* Upload info / Admin link notice */}
-      <div className="mt-24 bg-surface-light-gray border-2 border-stark-black p-8 flex items-start gap-4 fade-up">
-        <span className="material-symbols-outlined text-vibrant-orange" style={{ fontSize: "32px" }}>
-          info
-        </span>
-        <div>
-          <h3 className="font-anybody text-[20px] font-bold uppercase mb-2">
-            Gestion du contenu
-          </h3>
-          <p className="font-hanken text-body-md text-on-surface-variant">
-            Toutes les images, titres et descriptions de cette galerie peuvent être gérés directement depuis le tableau de bord administrateur sécurisé.
-          </p>
-        </div>
-      </div>
     </main>
   );
 }
+
