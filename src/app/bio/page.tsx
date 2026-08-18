@@ -8,32 +8,59 @@ export default async function BioPage() {
     <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 lg:py-24">
 
       {/* ── HERO ─────────────────────────────────────────────── */}
-      <section className="relative min-h-[75vh] flex items-end md:items-center mb-16 md:mb-section-gap overflow-hidden border-2 border-stark-black brutalist-shadow">
+      <section className="relative mb-12 md:mb-section-gap">
+        
+        {/* MOBILE HERO (Visible on mobile only: Full background photo with COMPLETELY TRANSPARENT text overlay) */}
+        <div className="md:hidden relative min-h-[75vh] flex flex-col justify-end border-2 border-stark-black brutalist-shadow overflow-hidden p-6 mb-8">
+          <div className="absolute inset-0 w-full h-full z-0">
+            <img
+              alt="Portrait professionnel de Justine Ornella"
+              className="w-full h-full object-cover object-top filter brightness-[0.75]"
+              src="/images/photo_2026-08-17_22-06-40.jpg"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-stark-black/80 via-transparent to-transparent z-10" />
+          </div>
 
-        {/* Background Image — Portrait Studio photo_2026-08-17_22-06-40.jpg */}
-        <div className="absolute inset-0 w-full h-full z-0">
-          <img
-            alt="Portrait professionnel de Justine Ornella"
-            className="w-full h-full object-cover object-top filter brightness-[0.75] md:brightness-90"
-            src="/images/photo_2026-08-17_22-06-40.jpg"
-          />
-          {/* Subtle Vignette Gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-stark-black/90 via-stark-black/40 to-transparent md:bg-gradient-to-r md:from-stark-black/85 md:via-stark-black/45 md:to-transparent z-10" />
-        </div>
-
-        {/* Hero Overlay Card */}
-        <div className="relative z-20 w-full p-6 md:p-12">
-          <div className="max-w-xl bg-stark-black/70 backdrop-blur-md p-6 md:p-10 border-l-4 border-vibrant-orange brutalist-shadow">
-            <p className="font-jetbrains text-label-mono text-vibrant-orange uppercase mb-3 text-sm font-bold tracking-wider">
+          <div className="relative z-20 bg-transparent p-0">
+            <p className="font-jetbrains text-label-mono text-vibrant-orange uppercase mb-2 text-xs font-bold tracking-wider">
               Biographie · Yaoundé 2026
             </p>
-            <h1 className="font-anybody text-[40px] leading-[42px] sm:text-[54px] sm:leading-[54px] md:text-[68px] md:leading-[68px] text-white mb-6 uppercase tracking-tight">
+            <h1 className="font-anybody text-[36px] leading-[38px] text-white mb-4 uppercase tracking-tight">
               <span className="text-vibrant-orange">Justine</span><br />Ornella<br />Bella Messina
             </h1>
-            <div className="bg-white/10 text-white p-4 border border-white/20 mb-4">
+            <p className="font-jetbrains text-label-mono uppercase text-xs text-white/90 tracking-widest border-l-2 border-vibrant-orange pl-3 py-1 mb-2">
+              Entrepreneuriat · Communication · Création digitale
+            </p>
+          </div>
+        </div>
+
+        {/* DESKTOP HERO (Visible on md+ screens: Split view with photo & text) */}
+        <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-gutter items-start">
+          {/* Texte — desktop left */}
+          <div className="md:col-span-5 flex flex-col justify-center pt-4">
+            <p className="font-jetbrains text-label-mono text-vibrant-orange uppercase mb-4 text-sm font-bold">Biographie</p>
+            <h1 className="font-anybody text-[64px] leading-[64px] lg:text-[76px] lg:leading-[76px] text-stark-black mb-6 uppercase leading-none tracking-tight">
+              <span className="text-vibrant-orange">Justine</span><br />Ornella<br />Bella Messina
+            </h1>
+            <div className="bg-stark-black text-surface-white p-5 border-l-4 border-vibrant-orange w-fit mb-6">
               <p className="font-jetbrains text-label-mono tracking-widest uppercase text-xs">
                 Entrepreneuriat · Communication · Création digitale
               </p>
+            </div>
+            <p className="font-hanken text-body-lg text-stark-black font-bold uppercase tracking-tight">
+              Yaoundé, Cameroun · 2026
+            </p>
+          </div>
+
+          {/* Image — desktop right */}
+          <div className="md:col-span-7">
+            <div className="relative">
+              <img
+                alt="Portrait professionnel de Justine Ornella"
+                className="w-full aspect-[3/4] object-cover object-top border-2 border-stark-black brutalist-shadow"
+                src="/images/photo_2026-08-17_22-06-40.jpg"
+              />
+              <div className="absolute -bottom-4 -right-4 w-24 h-24 bg-vibrant-orange z-[-1] border-2 border-stark-black" />
             </div>
           </div>
         </div>

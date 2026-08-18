@@ -12,50 +12,94 @@ export default async function Home() {
 
   return (
     <div>
-      {/* Hero Section — Fullscreen Immersive Style with Image & Overlay */}
-      <section className="relative min-h-[85vh] flex items-center justify-center mb-section-gap overflow-hidden border-b-2 border-stark-black">
+      {/* Hero Section — Mobile: Fullscreen Overlay with TRANSPARENT text background | Desktop: Split Grid */}
+      <section className="relative pt-4 md:pt-12 px-margin-mobile md:px-margin-desktop mb-section-gap">
+        
+        {/* MOBILE HERO (Visible on mobile only: full background image + completely transparent text over image) */}
+        <div className="md:hidden relative min-h-[80vh] flex flex-col justify-end border-2 border-stark-black brutalist-shadow overflow-hidden p-6 mb-8">
+          <div className="absolute inset-0 w-full h-full z-0">
+            {profile.hero_image_url ? (
+              <img
+                alt="Portrait de Justine Ornella Bella Messina"
+                className="w-full h-full object-cover object-top filter brightness-[0.7]"
+                src={profile.hero_image_url}
+              />
+            ) : (
+              <div className="w-full h-full bg-stark-black" />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-stark-black/80 via-transparent to-transparent z-10" />
+          </div>
 
-        {/* Background Portrait Image */}
-        <div className="absolute inset-0 w-full h-full z-0">
-          {profile.hero_image_url ? (
-            <img
-              alt="Portrait de Justine Ornella Bella Messina"
-              className="w-full h-full object-cover object-top filter brightness-[0.7] md:brightness-90"
-              src={profile.hero_image_url}
-            />
-          ) : (
-            <div className="w-full h-full bg-stark-black" />
-          )}
-          {/* Subtle gradient vignette for readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-stark-black/90 via-stark-black/40 to-transparent md:bg-gradient-to-r md:from-stark-black/85 md:via-stark-black/50 md:to-transparent z-10" />
-        </div>
-
-        {/* Hero Content Container — Text Layer on top of Image */}
-        <div className="relative z-20 w-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12 md:py-20 flex flex-col justify-end md:justify-center min-h-[85vh]">
-          <div className="max-w-2xl bg-stark-black/60 md:bg-stark-black/40 backdrop-blur-md p-6 md:p-10 border-l-4 border-vibrant-orange brutalist-shadow">
-            <p className="font-jetbrains text-label-mono text-vibrant-orange uppercase mb-3 text-sm font-bold tracking-wider">
+          <div className="relative z-20 bg-transparent p-0">
+            <p className="font-jetbrains text-label-mono text-vibrant-orange uppercase mb-2 text-xs font-bold tracking-wider">
               Yaoundé, Cameroun · 2026
             </p>
-            <h1 className="text-[44px] leading-[46px] sm:text-[60px] sm:leading-[60px] md:text-[76px] md:leading-[76px] font-anybody uppercase mb-6 tracking-tighter text-white">
+            <h1 className="text-[38px] leading-[40px] font-anybody uppercase mb-4 tracking-tighter text-white">
               JUSTINE<br />ORNELLA<br />
               <span className="text-vibrant-orange">BELLA MESSINA</span>
             </h1>
-            <p className="text-lg md:text-xl font-hanken text-surface-light-gray font-normal leading-relaxed mb-8">
+            <p className="text-base font-hanken text-white/90 font-normal leading-normal mb-6">
               {profile.title}
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap gap-3">
               <Link
                 href="/galerie"
-                className="bg-vibrant-orange text-white px-8 py-4 uppercase font-jetbrains text-label-mono border-2 border-stark-black brutalist-shadow hover:bg-white hover:text-stark-black transition-all duration-300 font-bold text-base"
+                className="bg-vibrant-orange text-white px-6 py-3 uppercase font-jetbrains text-label-mono border-2 border-stark-black brutalist-shadow font-bold text-xs"
               >
                 Voir la galerie
               </Link>
               <Link
-                href="/bio"
-                className="bg-white/10 backdrop-blur-sm text-white px-8 py-4 uppercase font-jetbrains text-label-mono border-2 border-white hover:bg-white hover:text-stark-black transition-all duration-300 font-bold text-base"
+                href="/contact"
+                className="bg-transparent text-white px-6 py-3 uppercase font-jetbrains text-label-mono border-2 border-white font-bold text-xs"
               >
-                À propos
+                Contact
               </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* DESKTOP HERO (Visible on md+ desktop screens: Clean split layout with large photo) */}
+        <div className="hidden md:grid md:grid-cols-12 gap-8 md:gap-gutter items-center min-h-[75vh]">
+          {/* TEXT — Left column */}
+          <div className="md:col-span-5 flex flex-col justify-center py-8">
+            <p className="font-jetbrains text-label-mono text-vibrant-orange uppercase mb-4 text-base font-bold fade-up">
+              Yaoundé, Cameroun · 2026
+            </p>
+            <h1 className="text-[64px] leading-[66px] lg:text-[76px] lg:leading-[78px] font-anybody uppercase mb-6 tracking-tighter text-stark-black fade-up">
+              JUSTINE<br />ORNELLA<br />
+              <span className="text-vibrant-orange">BELLA MESSINA</span>
+            </h1>
+            <p className="text-xl font-hanken text-stark-black font-medium leading-relaxed max-w-lg fade-up delay-100">
+              {profile.title}
+            </p>
+            <div className="flex flex-wrap gap-4 mt-8 fade-up delay-200">
+              <Link
+                href="/galerie"
+                className="bg-vibrant-orange text-white px-8 py-4 uppercase font-jetbrains text-label-mono border-2 border-stark-black brutalist-shadow hover:bg-stark-black transition-all duration-300 font-bold text-base"
+              >
+                Voir la galerie
+              </Link>
+              <Link
+                href="/contact"
+                className="bg-transparent text-stark-black px-8 py-4 uppercase font-jetbrains text-label-mono border-2 border-stark-black hover:bg-vibrant-orange hover:text-white transition-all duration-300 font-bold text-base"
+              >
+                Contact
+              </Link>
+            </div>
+          </div>
+
+          {/* IMAGE — Right column */}
+          <div className="md:col-span-7 fade-up">
+            <div className="w-full aspect-[3/4] max-h-[80vh] relative overflow-hidden border-2 border-stark-black brutalist-shadow">
+              {profile.hero_image_url ? (
+                <img
+                  alt="Portrait de Justine Ornella Bella Messina"
+                  className="object-cover object-top w-full h-full"
+                  src={profile.hero_image_url}
+                />
+              ) : (
+                <div className="w-full h-full bg-stark-black" />
+              )}
             </div>
           </div>
         </div>
