@@ -63,10 +63,16 @@ export default function ContactPage() {
               </li>
               <li className="flex items-center gap-4">
                 <span className="material-symbols-outlined text-vibrant-orange text-3xl">chat</span>
-                <div>
+                <div className="flex flex-col gap-2">
                   <p className="font-jetbrains text-label-mono text-xs uppercase text-secondary">WhatsApp Direct</p>
-                  <a href="https://wa.me/237651086308" target="_blank" rel="noopener noreferrer" className="hover:text-vibrant-orange transition-colors font-bold text-lg">
-                    +237 651 08 63 08
+                  <a
+                    href="https://wa.me/237651086308?text=Bonjour%20Justine,%20j'ai%20découvert%20votre%20portfolio%20et%20souhaite%20échanger%20avec%20vous."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 bg-[#25D366] text-stark-black font-jetbrains text-label-mono px-5 py-3 border-2 border-stark-black brutalist-shadow hover:bg-stark-black hover:text-white transition-all font-bold uppercase text-sm"
+                  >
+                    <span>Envoyer un message (+237 651 08 63 08)</span>
+                    <span>→</span>
                   </a>
                 </div>
               </li>
